@@ -139,8 +139,8 @@
         background: rgba(0,0,0,.7); color: #fff; font-size: 11px; font-weight: 700;
         padding: 2px 6px; line-height: 1.5;
       }
-      .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 9px; }
-      .cap { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+      .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 9px; }
+      .cap { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
       .date { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--dim); white-space: nowrap; }
 
       footer { padding: 84px 0 10px; text-align: center; font-size: 13px; font-weight: 700; }
@@ -651,6 +651,7 @@
  },
  {
   "date": "2026-11-28",
+  "cardTitle": "One bite. No way out.",
   "caption": "One bite. No way out. 🍎\n“It’s not just an apple. It’s the poison we both chose to bite.”\nInspired by ELLE Magazine.\n韩在熙的侧脸太难生成…尽力了…😭😭\nOriginal art by @rimo_mov\n都来看我们 NOWAYOUT！",
   "link": "https://x.com/_da0wn/status/2126410854245818515",
   "media": [
@@ -709,7 +710,7 @@
 
       function cardHTML(work, index) {
         var cover = work.media[0];
-        var title = titleText(work.caption);
+        var title = work.cardTitle || titleText(work.caption);
         var img = cover.type === "video"
           ? '<img src="' + assetUrl(cover.poster) + '" alt="' + esc(title || "视频封面") + '" loading="lazy" /><span class="play" aria-hidden="true">▶</span>'
           : '<img src="' + assetUrl(cover.thumb) + '" alt="' + esc(title || "dawn.0 的作品") + '" loading="lazy" />';
@@ -721,7 +722,7 @@
             '</span>' +
           '</span>' +
           '<span class="meta">' +
-            (title ? '<span class="cap">' + esc(title) + '</span>' : '<span class="cap"></span>') +
+            (title ? '<span class="cap">' + esc(title) + '</span>' : '') +
             '<span class="date">' + fmtDate(work.date) + (work.media.length > 1 ? " · ×" + work.media.length : "") + '</span>' +
           '</span>' +
         '</button>';
@@ -737,7 +738,7 @@
           for (var i = 1; i < n; i++) if (heights[i] < heights[shortest]) shortest = i;
           cols[shortest].push(index);
           var c = work.media[0];
-          heights[shortest] += c.h / c.w + 0.28;
+          heights[shortest] += c.h / c.w + 0.38;
         });
         grid.innerHTML = cols.map(function (col) {
           return '<div class="col">' + col.map(function (index) { return cardHTML(WORKS[index], index); }).join("") + '</div>';

@@ -116,7 +116,7 @@
         background: rgba(0,0,0,.7); color: #fff; font-size: 11px; font-weight: 700;
         padding: 2px 6px; line-height: 1.5;
       }
-      .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; }
+      .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 10px; }
       .cap { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
       .date { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; letter-spacing: .12em; color: var(--dim); white-space: nowrap; }
 
@@ -139,6 +139,8 @@
       .detail-media img { width: 100%; height: auto; }
       .detail-media video { width: 100%; height: auto; }
       .detail-cap { margin-top: 20px; font-size: 16px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+      .detail-date { margin: 20px 0 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; color: var(--dim); }
+      .detail-cap + .detail-date { margin-top: 8px; }
       .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
       .onx {
         display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px;
@@ -597,6 +599,7 @@
  },
  {
   "date": "2026-11-28",
+  "title": "One bite, No way out",
   "caption": "One bite. No way out. 🍎\n“It’s not just an apple. It’s the poison we both chose to bite.”\nInspired by ELLE Magazine.\n韩在熙的侧脸太难生成…尽力了…😭😭\nOriginal art by @rimo_mov\n都来看我们 NOWAYOUT！",
   "link": "https://x.com/_da0wn/status/2126410854245818515",
   "media": [
@@ -650,7 +653,7 @@
 
       function cardHTML(work, index) {
         var cover = work.media[0];
-        var title = titleText(work.caption);
+        var title = work.title || titleText(work.caption);
         var img = cover.type === "video"
           ? '<img src="' + cover.poster + '" alt="' + esc(title || "视频封面") + '" loading="lazy" /><span class="play" aria-hidden="true">▶</span>'
           : '<img src="' + cover.thumb + '" alt="' + esc(title || "dawn.0 的作品") + '" loading="lazy" />';
@@ -662,7 +665,7 @@
             '</span>' +
           '</span>' +
           '<span class="meta">' +
-            (title ? '<span class="cap">' + esc(title) + '</span>' : '<span class="cap"></span>') +
+            (title ? '<span class="cap">' + esc(title) + '</span>' : '') +
             '<span class="date">' + fmtDate(work.date) + (work.media.length > 1 ? " · ×" + work.media.length : "") + '</span>' +
           '</span>' +
         '</button>';
@@ -678,7 +681,7 @@
           for (var i = 1; i < n; i++) if (heights[i] < heights[shortest]) shortest = i;
           cols[shortest].push(index);
           var c = work.media[0];
-          heights[shortest] += c.h / c.w + 0.28;
+          heights[shortest] += c.h / c.w + 0.34;
         });
         grid.innerHTML = cols.map(function (col) {
           return '<div class="col">' + col.map(function (index) { return cardHTML(WORKS[index], index); }).join("") + '</div>';
@@ -702,11 +705,12 @@
         document.getElementById("detail").innerHTML =
           '<div class="detail-top">' +
             '<button type="button" class="back" id="back">← all</button>' +
-            '<span class="detail-meta">' + pad(index + 1) + " · " + fmtDate(work.date) + (work.media.length > 1 ? " · ×" + work.media.length : "") + '</span>' +
+            '<span class="detail-meta">' + pad(index + 1) + (work.media.length > 1 ? " · ×" + work.media.length : "") + '</span>' +
             '<span style="width:74px" aria-hidden="true"></span>' +
           '</div>' +
           '<div class="detail-media">' + media + '</div>' +
           (work.caption ? '<p class="detail-cap">' + esc(work.caption) + '</p>' : '') +
+          '<p class="detail-date">' + fmtDate(work.date) + '</p>' +
           '<div class="detail-actions">' +
             '<a class="onx" href="' + work.link + '" target="_blank" rel="noreferrer" aria-label="在 X 打开这条原帖">on x ↗</a>' +
             '<span class="sig">@dawn.0<svg class="star" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.7 6.8 2.4 9.9 12 12-9.6 2.1-11.3 5.2-12 12-.7-6.8-2.4-9.9-12-12C9.6 9.9 11.3 6.8 12 0z"/></svg></span>' +
